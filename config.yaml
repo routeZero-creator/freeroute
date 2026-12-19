@@ -1,0 +1,24 @@
+host: 127.0.0.1
+port: 8000
+timeout_seconds: 25
+retries_per_provider: 1
+cooldown_seconds: 30
+
+routes:
+  - name: local-ollama
+    base_url: http://localhost:11434/v1
+    api_key_env: OLLAMA_API_KEY
+    model: llama3.2
+    tier: free
+
+  - name: openrouter-free
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    model: openrouter/free
+    tier: free
+
+  - name: paid-fallback
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    model: gpt-4o-mini
+    tier: paid
